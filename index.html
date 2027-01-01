@@ -61,8 +61,8 @@ h1 span::after{position:absolute;inset:0;color:#fff3e6}
 .foot{position:absolute;left:max(16px,4vw);right:max(16px,4vw);bottom:clamp(16px,3.4vh,34px);display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;pointer-events:none}
 .foot p{margin:0;font-size:18px;line-height:1.4;font-weight:500;text-wrap:balance}
 /* Ron's line, centered under the name; the outer box uses the name's em so the gap scales with it */
-.motto{position:absolute;left:max(16px,4vw);right:max(16px,4vw);top:calc(63% + .84em);margin:0;font-size:clamp(60px,10vw,150px);line-height:0;text-align:center;pointer-events:none}
-.motto span{display:block;font-size:clamp(18px,1.35vw,23px);line-height:1.4;font-weight:500;text-wrap:balance;text-shadow:0 0 5px #0a0a42,0 0 10px #0a0a42,0 0 18px #0a0a42}
+.motto{position:absolute;left:max(16px,4vw);right:max(16px,4vw);top:calc(63% + .61em);margin:0;font-size:clamp(60px,10vw,150px);line-height:0;text-align:center;pointer-events:none}
+.motto span{display:block;font:700 clamp(18px,1.72vw,33px)/1.3 Orbitron,"Chakra Petch",sans-serif;color:#8af1ff;text-wrap:balance;text-shadow:0 0 4px #0a0a42,0 0 14px #22c8ffdd,0 0 34px #22c8ff99}
 .deck{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;pointer-events:auto}
 .fader{display:grid;font-weight:500;font-size:15px;width:180px}
 .fader span{display:flex;justify-content:space-between}
@@ -236,7 +236,7 @@ figure img.fit{object-fit:contain}figure img.ink{filter:invert(1);mix-blend-mode
 @media(max-width:820px){.head,.body,.tutors{grid-template-columns:minmax(0,1fr)}.head .facts{margin-top:16px}}
 @media(max-width:600px){
  .band h2{font-size:23px}.band svg{right:-40px;opacity:.4}#mini{padding:0 12px;font-size:15px}
- h1{top:46%;font-size:17.5vw}.motto{top:calc(46% + .84em);font-size:17.5vw}.bust{top:calc(46% + .3em);font-size:17.5vw}
+ h1{top:46%;font-size:17.5vw}.motto{top:calc(46% + .66em);font-size:17.5vw}.bust{top:calc(46% + .3em);font-size:17.5vw}
  nav{padding:0}nav a{white-space:nowrap;font-size:14px;flex:auto;padding:0 4px;min-height:50px}nav a+a::before{top:15px;bottom:15px}nav .gh{display:none}
  .qs{grid-template-columns:minmax(0,1fr);gap:14px}
  .cols ul,.cols>div:first-child ul{grid-template-columns:minmax(0,1fr)}
@@ -257,7 +257,7 @@ figure img.fit{object-fit:contain}figure img.ink{filter:invert(1);mix-blend-mode
  <canvas id="field" aria-hidden="true"></canvas>
  <img class="bust" id="bust" src="img/ron-joy.webp" alt="Illustration of Ron laughing">
  <h1 id="name" aria-label="Ron Chay"></h1>
- <p class="motto"><span>Building computational models that drive decisions enabling technologies that advance the world.</span></p>
+ <p class="motto"><span>Building Models That Drive Decisions Enabling Technologies That Advance The World</span></p>
  <div class="legend" aria-hidden="true"><b>Excitement Index</b><i id="bar"></i><div><span>1.0</span><span>0.8</span><span>0.6</span><span>0.4</span><span>0.2</span><span>0.0</span></div></div>
  <div class="foot">
   <p class="hint" id="hint">Tap or click anywhere for music</p>
