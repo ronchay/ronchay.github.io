@@ -354,7 +354,7 @@ const WALL=[['matcha.webp','Ron holding an iced matcha on a sunny street in down
 $('wall').innerHTML=WALL.map(([f,a,c,big,g,o],i)=>`<li${big?' class="big"':''} style="--r:${[-1.4,1.2,1,-1.1,1.6][i]}deg;--g:${g}">${f?`<button type="button" data-w="${i}"><img src="img/${f}" alt="${a}" loading="lazy" style="object-position:${o}"><b>${c}</b></button>`:`<div class="todo"><i>Photo to add</i><b>${c}</b></div>`}</li>`).join('');
 $('wall').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;const[f,a,c]=WALL[b.dataset.w];$('peekB').innerHTML=`<img src="img/${f}" alt="${a}"><div><h2 id="peekT">${c}</h2></div>`;pk.showModal();pk.scrollTop=0};
 $('list').addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){if(o.ariaExpanded==='true')return shut();open(+o.dataset.open);$('deep').scrollIntoView({behavior:still.matches?'auto':'smooth'});return}
- const b=e.target.closest('[data-peek]');if(!b)return;const i=+b.dataset.peek,[t,q,w,n]=PEEK[i];
+ const b=e.target.closest('[data-peek]');if(!b)return;const i=+b.dataset.peek,[t,q,w,n]=PEEK[i];gcE('In progress',t);
  $('peekB').innerHTML=$('sk'+i).innerHTML+`<small>Concept sketch. Not to scale.</small><div><h2 id="peekT">${t}</h2><p>${q}</p><h3>My Work</h3><p>${w}</p>${PICS[i].map(([f,a,c,k])=>`<figure><img src="img/${f}" alt="${a}" class="${k||''}"><figcaption>${c}</figcaption></figure>`).join('')}<h3>Where It Stands</h3><p>${n}</p></div>`;pk.showModal();pk.scrollTop=0});
 $('peekX').onclick=()=>pk.close();pk.addEventListener('click',e=>{if(e.target===pk)pk.close()});
 // n = headline numbers [value, label]
@@ -438,7 +438,7 @@ const go=(sl,i)=>{const e=sl.children[Math.max(0,Math.min(sl.children.length-1,i
 const mark=i=>document.querySelectorAll('[data-open]').forEach(b=>{const on=+b.dataset.open===i;b.setAttribute('aria-expanded',on);b.querySelector('em').textContent=on?'Close project':'Open project'});
 function shut(){const b=document.querySelector(`[data-open="${cur}"]`);mark(-1);deep.hidden=true;$('page').innerHTML='';b.focus({preventScroll:true});b.scrollIntoView({block:'center',behavior:'instant'})}
 deep.addEventListener('click',e=>{if(e.target.closest('[data-close]'))shut()});
-function open(i){cur=i;at=-1;deep.hidden=false;mark(i);const p=P[i];
+function open(i){gcE('Project',P[i].t);cur=i;at=-1;deep.hidden=false;mark(i);const p=P[i];
  $('page').innerHTML=`<div class="head"><h2>${p.t}</h2><p>${p.r}</p><dl class="facts">${p.f.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></div>
  <dl class="nums">${p.n.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
  <div class="slides" tabindex="0" role="region" aria-label="Figures">${p.s.map(([m,c])=>`<figure><div>${m}</div><figcaption>${c}</figcaption></figure>`).join('')}</div>
@@ -753,5 +753,11 @@ function tick(ms){
 })();
 }
 </script>
+<script>
+function gcE(k,t){try{goatcounter.count({path:k+': '+t,title:t,event:true})}catch(e){}}
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+ if(a.protocol==='mailto:')gcE('Link','Email');else if(a.host!==location.host)gcE('Link',a.host.replace('www.','')+a.pathname)});
+</script>
+<script data-goatcounter="https://ronchay.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
