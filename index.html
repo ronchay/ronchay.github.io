@@ -451,7 +451,7 @@ function open(i){cur=i;at=-1;deep.hidden=false;mark(i);const p=P[i];
  sl.addEventListener('scroll',paint,{passive:true});ar.forEach(a=>a.onclick=()=>go(sl,at+ +a.dataset.k));
  sl.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();go(sl,at+k)}});paint();
  if(p.init)p.init($('page'));
- const go=n=>{open(n);deep.scrollIntoView({behavior:still.matches?'auto':'smooth'})};$('nextP').onclick=()=>go((i+1)%P.length);if(i)$('backP').onclick=()=>go(i-1);
+ const jump=n=>{open(n);deep.scrollIntoView({behavior:still.matches?'auto':'smooth'})};$('nextP').onclick=()=>jump((i+1)%P.length);if(i)$('backP').onclick=()=>jump(i-1);
  const tip=$('tip');$('page').querySelectorAll('[data-t]').forEach(g=>{g.addEventListener('pointerenter',()=>{const q=g.getBoundingClientRect();tip.textContent=g.dataset.t;tip.hidden=false;const w=tip.offsetWidth;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,q.left+q.width/2-w/2))+'px';tip.style.top=Math.max(8,(q.height>90?q.top+30:q.top)-tip.offsetHeight-6)+'px'});g.addEventListener('pointerleave',()=>tip.hidden=true)});
  count($('page').querySelectorAll('.nums dt'))}
 // headline numbers count up once they come into view
